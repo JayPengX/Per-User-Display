@@ -22,6 +22,7 @@ That's it. Sign out and back in to see it work.
 ## Change your setting later
 
 Pick the resolution in Settings, then double-click **Change my resolution.cmd** in this folder.
+Check the account and the previous setting. Press **S** to save or **C** to cancel.
 From then on that is your resolution, for whoever is signed in only. (Running Install.cmd again does the same.)
 
 You can also edit the numbers by hand: open `%LOCALAPPDATA%\PerUserDisplay\` (paste that into the
