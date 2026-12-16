@@ -7,14 +7,29 @@ if not exist "%PUD%\PerUserDisplay.exe" (
   exit /b 1
 )
 title Per-user display
-echo Save the current main display for %USERNAME%
+echo   PER-USER DISPLAY     /     %USERNAME%
+echo   -----------------------------------------------
 echo.
-echo Previously saved for this account
-findstr /b "Width Height RefreshRate" "%PUD%\settings.txt"
 echo.
-powershell.exe -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; $screen = [Windows.Forms.Screen]::PrimaryScreen; Write-Host ('Main display   ' + $screen.DeviceName); Write-Host 'Review the resolution and refresh rate in Windows Settings before saving.'"
+echo   Previously saved
+if exist "%PUD%\settings.txt" (
+  findstr /b "Width Height RefreshRate" "%PUD%\settings.txt"
+) else (
+  echo   No saved settings yet.
+)
 echo.
-choice /c SC /n /m "[S] Save current settings    [C] Cancel  "
+powershell.exe -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; $screen = [Windows.Forms.Screen]::PrimaryScreen; Write-Host ('  Main display   ' + $screen.DeviceName); Write-Host '  Check resolution and refresh rate in Windows Settings.'"
+echo.
+echo   S   Save the current display for this account
+echo   V   View Windows display settings
+echo   C   Cancel
+:choose
+choice /c SCV /n /m "  Choose [S/C/V]  "
+if errorlevel 4 exit /b 1
+if errorlevel 3 (
+  start "" ms-settings:display
+  goto choose
+)
 if errorlevel 2 exit /b 0
 if not errorlevel 1 exit /b 1
 start "" /wait "%PUD%\PerUserDisplay.exe" save
